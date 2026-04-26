@@ -1,0 +1,63 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Cita Aleatoria</ion-title>
+    <ion-buttons slot="end">
+      <ion-button [routerLink]="'/manage'">Gestionar</ion-button>
+      <ion-button routerLink="/settings">Config</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+
+  <ion-content class="ion-padding">
+    <div class="quote-count">
+      <ion-text color="medium">Total de citas: {{ quoteCount }}</ion-text>
+    </div>
+
+    @if (randomQuote) {
+    <ion-card>
+      <ion-card-content>
+        <p class="quote-text">{{ randomQuote.text }}</p>
+        <p class="author">- {{ randomQuote.author }}</p>
+      </ion-card-content>
+    </ion-card>
+
+    <div class="button-group">
+      @if (allowDeleteOnRandom) {
+        <ion-button color="danger" (click)="deleteQuote()">Eliminar</ion-button>
+      }
+      <ion-button (click)="getRandomQuote()">Otra Cita</ion-button>
+      <ion-button (click)="toggleShowQuotes()">
+        {{ showAllQuotes ? 'Ocultar' : 'Ver Todas' }}
+      </ion-button>
+    </div>
+    } @else {
+    <p>No hay citas disponibles.</p>
+    }
+
+    @if (showAllQuotes) {
+    <div class="all-quotes-section">
+      <ion-item>
+        <ion-input 
+          placeholder="Buscar citas..." 
+          [(ngModel)]="searchQuery"
+          (ionInput)="searchQuotes()">
+        </ion-input>
+      </ion-item>
+
+      <ion-list>
+        @for (quote of filteredQuotes; track quote.id) {
+          <ion-item>
+            <ion-label>
+              <h3>{{ quote.text }}</h3>
+              <p>{{ quote.author }}</p>
+            </ion-label>
+            <ion-button color="danger" slot="end" (click)="deleteQuoteById(quote.id)">
+              Eliminar
+            </ion-button>
+          </ion-item>
+        }
+      </ion-list>
+    </div>
+    }
+  </ion-content>
